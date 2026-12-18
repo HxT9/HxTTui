@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 
-namespace HxTCode.Native;
+namespace HxTTui;
 
-internal enum EventType
+public enum EventType
 {
     Key, Mouse, Resize, Close, Submit, Select, Activate, Paste, Copy, Toggle, Cancel, Link, Query, Change,
     // Index 1: the terminal window got the focus, 0: lost it.
@@ -11,9 +11,12 @@ internal enum EventType
 
 // Mirrors HxTTuiNotify.
 [Flags]
-internal enum NotifyFlags { None = 0, Bell = 1, System = 2 }
+public enum NotifyFlags { None = 0, Bell = 1, System = 2 }
 
-internal static class Keys
+// What moves behind a panel. In the order of HxTTuiEffect.
+public enum BackgroundEffect { None, Stars, Snow, Rain, Fireflies, Aurora }
+
+public static class Keys
 {
     public const int CtrlC = 0x03;
     public const int CtrlB = 0x02;
@@ -41,14 +44,14 @@ internal static class Keys
         key == CtrlS || ((key == 's' || key == 'S') && (modifiers & Ctrl) != 0);
 }
 
-internal static class Colors
+public static class Colors
 {
     public const int Default = -1;
 }
 
 // Mirrors HxTTuiEvent. `long` in C is 32 bits on Windows and 64 on Linux, hence CLong.
 [StructLayout(LayoutKind.Sequential)]
-internal struct NativeEvent
+public struct NativeEvent
 {
     public EventType Type;
     public CLong Handle;
@@ -64,7 +67,7 @@ internal struct NativeEvent
 }
 
 // The HxTTui C API. Strings go in as UTF-8. Panel handles are C longs.
-internal static unsafe partial class NativeMethods
+public static unsafe partial class NativeMethods
 {
     private const string Lib = "HxTTui";
 

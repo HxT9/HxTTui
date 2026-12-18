@@ -1,12 +1,12 @@
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 
-namespace HxTCode.Native;
+namespace HxTTui;
 
-internal sealed record UiEvent(EventType Type, long Handle, int Key, int Modifiers, string? Text, int Index);
+public sealed record UiEvent(EventType Type, long Handle, int Key, int Modifiers, string? Text, int Index);
 
 // The terminal UI. Everything but Post must run on the thread inside Run (or before it starts).
-internal sealed unsafe class Tui : IDisposable
+public sealed unsafe class Tui : IDisposable
 {
     private nint app;
     private GCHandle self;
@@ -129,11 +129,11 @@ internal sealed unsafe class Tui : IDisposable
     public void SetModal(long panel) => NativeMethods.SetModal(app, H(panel));
     public void SetEffect(long panel, BackgroundEffect effect) => NativeMethods.SetEffect(app, H(panel), (int)effect);
 
-    // The colors every widget draws with, the screen's text and background included.
-    public void SetTheme(Palette palette)
+    // The colors every widget draws with, the screen's text and background included: 0xRRGGBB or
+    // Colors.Default each, in the order of HxTTuiThemeColor.
+    public void SetTheme(IReadOnlyList<int> colors)
     {
-        int[] colors = palette.ThemeColors();
-        for (int role = 0; role < colors.Length; ++role)
+        for (int role = 0; role < colors.Count; ++role)
             NativeMethods.SetThemeColor(app, role, colors[role]);
     }
     // rows > 0: a fitted or measured height is at most that; a text view with more lines scrolls.

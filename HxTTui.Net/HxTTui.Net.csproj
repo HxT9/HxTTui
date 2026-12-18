@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The .NET binding of HxTTui: the C API (NativeMethods) and the event loop (Tui). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>x64;x86</Platforms>
+    <RootNamespace>HxTTui</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The native library, built by HxTTui\HxTTui.vcxproj (Visual Studio, not dotnet). It is copied to the
+       output of every project that references this one. -->
+  <PropertyGroup>
+    <NativeDir Condition="'$(Platform)' == 'x86'">$(MSBuildThisFileDirectory)..\$(Configuration)\</NativeDir>
+    <NativeDir Condition="'$(Platform)' != 'x86'">$(MSBuildThisFileDirectory)..\x64\$(Configuration)\</NativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(NativeDir)HxTTui.dll" Condition="Exists('$(NativeDir)HxTTui.dll')" Link="HxTTui.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>
