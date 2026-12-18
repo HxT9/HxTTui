@@ -16,3 +16,7 @@ A terminal UI library in C++ (Windows and POSIX terminals), with a C API and a .
 - Linux / macOS: `cmake -S . -B build && cmake --build build`.
 
 The DLL must be built (Visual Studio or MSBuild) before `dotnet build` of a project that uses HxTTui.Net.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
