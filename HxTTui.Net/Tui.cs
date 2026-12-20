@@ -113,6 +113,8 @@ public sealed unsafe class Tui : IDisposable
     public void Expand(long expander, bool expanded) => NativeMethods.ExpanderSetExpanded(app, H(expander), expanded ? 1 : 0);
     public long Choice(long parent, bool multi = false) => (long)NativeMethods.ChoiceCreate(app, H(parent), multi ? 1 : 0).Value;
     public long Buttons(long parent) => (long)NativeMethods.ButtonsCreate(app, H(parent)).Value;
+    // Tabs in a row: add labels with ListAdd. Switching raises Select with the tab's index.
+    public long Tabs(long parent) => (long)NativeMethods.TabsCreate(app, H(parent)).Value;
     public long Completer(long parent, char trigger, bool atStart) =>
         (long)NativeMethods.CompleterCreate(app, H(parent), trigger, atStart ? 1 : 0).Value;
     public long Status(long parent) => (long)NativeMethods.StatusCreate(app, H(parent)).Value;
@@ -170,6 +172,8 @@ public sealed unsafe class Tui : IDisposable
     }
 
     public int ListAdd(long list, string item) => NativeMethods.ListAdd(app, H(list), item);
+    // Changes an item (a list's, a tab's or a button's label).
+    public void ListSet(long list, int index, string item) => NativeMethods.ListSet(app, H(list), index, item);
     public void ListClear(long list) => NativeMethods.ListClear(app, H(list));
     public void ListSelect(long list, int index) => NativeMethods.ListSetSelected(app, H(list), index);
     public void SetGap(long scrollView, int rows) => NativeMethods.ScrollViewSetGap(app, H(scrollView), rows);

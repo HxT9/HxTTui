@@ -252,6 +252,12 @@ public static unsafe partial class NativeMethods
     [LibraryImport(Lib, EntryPoint = "HxTTui_buttons_create")]
     public static partial CLong ButtonsCreate(nint app, CLong parent);
 
+    [LibraryImport(Lib, EntryPoint = "HxTTui_tabs_create")]
+    public static partial CLong TabsCreate(nint app, CLong parent);
+
+    [LibraryImport(Lib, EntryPoint = "HxTTui_list_set", StringMarshalling = StringMarshalling.Utf8)]
+    public static partial void ListSet(nint app, CLong list, int index, string item);
+
     [LibraryImport(Lib, EntryPoint = "HxTTui_completer_create")]
     public static partial CLong CompleterCreate(nint app, CLong parent, int trigger, int atStart);
 

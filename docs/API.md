@@ -106,7 +106,7 @@ code (`CODE_TEXT`, `KEYWORD`, `STRING`, `COMMENT`, `NUMBER`, `FUNCTION`, `VARIAB
 |---|---|---|
 | `long HxTTui_list_create(parent)` | `List(parent)` | One-line items. Raises `SELECT` (moved) and `ACTIVATE` (Enter or a click on the selected item). |
 | `int HxTTui_list_add(list, item)` | `ListAdd(list, item)` | Returns the index. Also adds buttons and tabs. |
-| `HxTTui_list_set(list, index, item)` | C only | Changes an item. |
+| `HxTTui_list_set(list, index, item)` | `ListSet(list, index, item)` | Changes an item. |
 | `HxTTui_list_remove(list, index)` | C only | Removes an item. |
 | `HxTTui_list_clear(list)` | `ListClear(list)` | |
 | `int HxTTui_list_count(list)` | C only | |
@@ -119,7 +119,7 @@ code (`CODE_TEXT`, `KEYWORD`, `STRING`, `COMMENT`, `NUMBER`, `FUNCTION`, `VARIAB
 | C | .NET | What it does |
 |---|---|---|
 | `long HxTTui_buttons_create(parent)` | `Buttons(parent)` | `[ Yes ]  [ No ]`. Add labels with `list_add`. Enter, a click or a label's first letter raises `ACTIVATE`. |
-| `long HxTTui_tabs_create(parent)` | C only | Tabs in a row. Add labels with `list_add`. Switching raises `SELECT`. |
+| `long HxTTui_tabs_create(parent)` | `Tabs(parent)` | Tabs in a row. Add labels with `list_add`. Switching raises `SELECT`. |
 
 ### Choice
 
